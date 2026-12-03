@@ -1,7 +1,7 @@
 # Enterprise AI Security Snapshot Audit
 
 **Intelligent Cybersecurity Assistant | ITAI 1372: AI in Cybersecurity**  
-**Group members:** Idris Junaid and Wilfred
+**Group members:** Idris, Faizan and Wilfried
 
 [![Audit artifact validation](https://github.com/IdrisJunaidAI/Enterprise-AI-Security-Snapshot-Audit/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/IdrisJunaidAI/Enterprise-AI-Security-Snapshot-Audit/actions/workflows/lint.yml)
 

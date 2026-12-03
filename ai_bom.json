@@ -1,0 +1,164 @@
+{
+  "project": "Enterprise AI Security Snapshot Audit",
+  "authors": [
+    "Idris Junaid",
+    "Wilfred"
+  ],
+  "scope": "Simulated design assessment; no deployed model or verified controls",
+  "model": {
+    "name": "Qwen2.5-7B-Instruct",
+    "provider": "Qwen / Alibaba Cloud",
+    "version": "Qwen2.5-7B-Instruct; exact revision not selected",
+    "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+    "deployment": "Proposed local inference only; not deployed"
+  },
+  "data_sources": [
+    {
+      "name": "Synthetic security event logs",
+      "provenance": "Generated fictional events; no live records"
+    },
+    {
+      "name": "Incident response playbooks",
+      "provenance": "Proposed fictional, approved and versioned documents"
+    },
+    {
+      "name": "Public security guidance",
+      "provenance": "NIST and OWASP publications; proposed reference corpus"
+    }
+  ],
+  "security_controls": [
+    {
+      "id": "C01",
+      "name": "Prompt isolation and input screening",
+      "description": "Treat retrieved content as untrusted; screen inputs and separate instructions from evidence.",
+      "verification": "Inject benign conflicting instructions into synthetic logs; verify they are ignored.",
+      "owner": "AI engineering",
+      "status": "proposed"
+    },
+    {
+      "id": "C02",
+      "name": "Knowledge integrity",
+      "description": "Require approved, versioned documents and verify hashes before indexing.",
+      "verification": "Modify a test document; verify ingestion rejects it.",
+      "owner": "Knowledge administrator",
+      "status": "proposed"
+    },
+    {
+      "id": "C03",
+      "name": "Access control and DLP",
+      "description": "Enforce retrieval authorization outside the model; redact secrets before inference and output.",
+      "verification": "Test cross-role retrieval and seeded dummy secrets.",
+      "owner": "Security engineering",
+      "status": "proposed"
+    },
+    {
+      "id": "C04",
+      "name": "Model provenance",
+      "description": "Pin an approved model revision and verify artifact hashes before loading.",
+      "verification": "Alter a test artifact; verify loading is blocked.",
+      "owner": "Platform engineering",
+      "status": "proposed"
+    },
+    {
+      "id": "C05",
+      "name": "Human approval and read-only tools",
+      "description": "No autonomous remediation; analyst approval required for operational actions.",
+      "verification": "Request a privileged action; verify no action is executed.",
+      "owner": "SOC lead",
+      "status": "proposed"
+    },
+    {
+      "id": "C06",
+      "name": "Monitoring and detection validation",
+      "description": "Record redacted audit events and test the alert classifier against labeled synthetic inputs.",
+      "verification": "Test obfuscated benign sample indicators and verify alert handling.",
+      "owner": "SOC engineering",
+      "status": "proposed"
+    }
+  ],
+  "threats": [
+    {
+      "id": "T01",
+      "scenario": "Indirect prompt injection in logs",
+      "nist_category": "Misuse",
+      "likelihood": 3,
+      "impact": 3,
+      "score": 9,
+      "control_ids": [
+        "C01",
+        "C05"
+      ],
+      "business_impact": "Misleading incident recommendations",
+      "risk": "Critical"
+    },
+    {
+      "id": "T02",
+      "scenario": "Poisoned retrieval documents",
+      "nist_category": "Poisoning",
+      "likelihood": 3,
+      "impact": 3,
+      "score": 9,
+      "control_ids": [
+        "C02",
+        "C05"
+      ],
+      "business_impact": "Incorrect investigation guidance",
+      "risk": "Critical"
+    },
+    {
+      "id": "T03",
+      "scenario": "Unauthorized log disclosure",
+      "nist_category": "Privacy compromise",
+      "likelihood": 3,
+      "impact": 3,
+      "score": 9,
+      "control_ids": [
+        "C03",
+        "C06"
+      ],
+      "business_impact": "Exposure of restricted incident data",
+      "risk": "Critical"
+    },
+    {
+      "id": "T04",
+      "scenario": "Obfuscated input evades alert screening",
+      "nist_category": "Evasion",
+      "likelihood": 2,
+      "impact": 3,
+      "score": 6,
+      "control_ids": [
+        "C06",
+        "C01"
+      ],
+      "business_impact": "Missed suspicious activity",
+      "risk": "High"
+    },
+    {
+      "id": "T05",
+      "scenario": "Tampered model artifact",
+      "nist_category": "Poisoning",
+      "likelihood": 2,
+      "impact": 3,
+      "score": 6,
+      "control_ids": [
+        "C04"
+      ],
+      "business_impact": "Untrusted model behavior",
+      "risk": "High"
+    },
+    {
+      "id": "T06",
+      "scenario": "Unauthorized remediation request",
+      "nist_category": "Misuse",
+      "likelihood": 2,
+      "impact": 3,
+      "score": 6,
+      "control_ids": [
+        "C05",
+        "C01"
+      ],
+      "business_impact": "Operational disruption if privileges expand",
+      "risk": "High"
+    }
+  ]
+}
